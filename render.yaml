@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     buildCommand: npm --prefix server install && npm --prefix client install --include=dev && npm run build
-    startCommand: node server/src/db/migrate.js && node server/src/db/seed.js && node server/src/index.js
+    startCommand: node server/src/db/migrate.js && node server/src/db/seed-admin.js && node server/src/index.js
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION

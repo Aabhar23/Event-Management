@@ -8,6 +8,7 @@
     "start": "node --env-file-if-exists=.env src/index.js",
     "migrate": "node --env-file=.env src/db/migrate.js",
     "seed": "node --env-file=.env src/db/seed.js",
+    "seed:admin": "node --env-file=.env src/db/seed-admin.js",
     "test": "node --env-file-if-exists=.env --test \"test/**/*.test.js\""
   },
   "dependencies": {

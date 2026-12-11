@@ -207,6 +207,6 @@ The Express server serves the built React app, so one web service hosts everythi
    - `APP_URL`: optional on Render, it defaults to the service URL Render provides
    - `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`: Mailtrap sandbox credentials (emails are captured, not delivered)
    - `ADMIN_PASSWORD`: the admin panel password
-4. Deploy. On every start the service runs the idempotent migration and seed, so the demo accounts above exist on the live link.
+4. Deploy. On every start the service runs the idempotent migration and ensures the admin account exists. No demo data is added on the live site, so create your own organization from the sign-up page. (`npm run seed` adds demo data locally only.)
 
 Notes for the demo deployment: free web services sleep after about 15 minutes idle (the first request can take around a minute), and uploaded images are stored on local disk, so they are lost on redeploy.
