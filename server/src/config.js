@@ -7,7 +7,7 @@ const required = (name) => {
 export const config = {
   port: Number(process.env.PORT) || 4000,
   isProd: process.env.NODE_ENV === 'production',
-  appUrl: (process.env.APP_URL || 'http://localhost:5173').replace(/\/$/, ''),
+  appUrl: (process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173').replace(/\/$/, ''),
   databaseUrl: required('DATABASE_URL'),
   jwtSecret: required('JWT_SECRET'),
   smtp: {
