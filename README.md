@@ -54,7 +54,6 @@ No secrets are committed: `.env` is git-ignored.
 
 | Role | Login | Where |
 |---|---|---|
-| Organization | `demo@example.com` / `Demo@12345` | `/login` |
 | Platform admin | `admin@example.com` / `Admin@12345` (override with `ADMIN_EMAIL`/`ADMIN_PASSWORD`) | `/admin/login` |
 
 The seed also creates the public event `/event/techfest-2027` with 3 ticket categories and 5 registrations. Change the admin password before deploying publicly.
