@@ -1,5 +1,7 @@
 # Eventify: Event Management & Registration Platform
 
+**Live demo:** https://event-platform-2ep0.onrender.com (free hosting, the first load after idle can take about a minute)
+
 Organizations sign up, create events, design a public landing page with a no-code builder, define a custom registration form and ticket categories, publish a shareable link, and manage participants from a dashboard. All registrations are free.
 
 ## Tech stack and why
@@ -202,7 +204,7 @@ The Express server serves the built React app, so one web service hosts everythi
 3. Fill in the prompted environment variables:
    - `DATABASE_URL`: the Neon connection string
    - `JWT_SECRET`: a long random string
-   - `APP_URL`: the service URL Render assigns (for example `https://event-platform.onrender.com`)
+   - `APP_URL`: optional on Render, it defaults to the service URL Render provides
    - `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`: Mailtrap sandbox credentials (emails are captured, not delivered)
    - `ADMIN_PASSWORD`: the admin panel password
 4. Deploy. On every start the service runs the idempotent migration and seed, so the demo accounts above exist on the live link.
