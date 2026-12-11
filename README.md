@@ -192,3 +192,19 @@ client/
     components/         ui kit, landing page renderer, registration form, builders' shared parts
     lib/                api helpers, hooks, formatting, client validation
 ```
+
+## Deploy (Render free web service + Neon)
+
+The Express server serves the built React app, so one web service hosts everything.
+
+1. Create a free Neon project and copy its connection string (`?sslmode=require`).
+2. In Render choose **New, Blueprint**, select this repository and apply `render.yaml`.
+3. Fill in the prompted environment variables:
+   - `DATABASE_URL`: the Neon connection string
+   - `JWT_SECRET`: a long random string
+   - `APP_URL`: the service URL Render assigns (for example `https://event-platform.onrender.com`)
+   - `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`: Mailtrap sandbox credentials (emails are captured, not delivered)
+   - `ADMIN_PASSWORD`: the admin panel password
+4. Deploy. On every start the service runs the idempotent migration and seed, so the demo accounts above exist on the live link.
+
+Notes for the demo deployment: free web services sleep after about 15 minutes idle (the first request can take around a minute), and uploaded images are stored on local disk, so they are lost on redeploy.
